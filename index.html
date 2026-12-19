@@ -10,83 +10,58 @@
   document.head.appendChild(s);
 </script>
 <style>
-  :root {
-    --bg: #07080c;
-    --card: #10121a;
-    --card-2: #171a26;
-    --border: rgba(255, 255, 255, 0.08);
-    --cyan: #00f0ff;
-    --blue: #3b82f6;
-    --text: #f8fafc;
-    --muted: #64748b;
-    --green: #10b981;
-    --red: #ef4444;
-  }
+  :root { --bg: #07080c; --card: #10121a; --card-2: #171a26; --border: rgba(255,255,255,0.08); --cyan: #00f0ff; --blue: #3b82f6; --gold: #fbbf24; --text: #f8fafc; --muted: #64748b; --green: #10b981; --red: #ef4444; }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text); padding: 14px 16px 96px 16px;
-    background-image: radial-gradient(ellipse at 50% -10%, rgba(0, 240, 255, 0.14), transparent 55%);
-    min-height: 100vh;
-  }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 14px 16px 96px 16px; background-image: radial-gradient(ellipse at 50% -10%, rgba(0,240,255,0.14), transparent 55%); min-height: 100vh; }
   .hidden { display: none !important; }
   .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
   .logo-wrap { display: flex; align-items: center; gap: 10px; }
-  .logo-badge { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #05070a; font-size: 16px; box-shadow: 0 0 16px rgba(0, 240, 255, 0.35); }
+  .logo-badge { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #05070a; font-size: 16px; box-shadow: 0 0 16px rgba(0,240,255,0.35); }
   .logo-text { display: flex; flex-direction: column; }
-  .logo-title { font-size: 17px; font-weight: 800; letter-spacing: 0.4px; line-height: 1.1; }
+  .logo-title { font-size: 17px; font-weight: 800; line-height: 1.1; }
   .logo-sub { font-size: 9px; font-weight: 700; letter-spacing: 3px; color: var(--cyan); text-transform: uppercase; }
   .pill { background: var(--card-2); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; color: #cbd5e1; }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-  .hero {
-    background: linear-gradient(160deg, #131726 0%, #0b0d14 100%);
-    border: 1px solid rgba(0, 240, 255, 0.25); border-radius: 22px; padding: 20px; margin-bottom: 14px;
-    position: relative; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
-  }
+  .hero { background: linear-gradient(160deg, #131726 0%, #0b0d14 100%); border: 1px solid rgba(0,240,255,0.25); border-radius: 22px; padding: 20px; margin-bottom: 14px; box-shadow: 0 14px 34px rgba(0,0,0,0.6); }
   .hero-kicker { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; display: block; }
-  .hero-h { font-size: 21px; font-weight: 800; margin: 0 0 8px 0; line-height: 1.22; letter-spacing: -0.3px; }
+  .hero-h { font-size: 21px; font-weight: 800; margin: 0 0 8px 0; line-height: 1.22; }
   .hero-p { font-size: 13px; color: #94a3b8; margin: 0 0 18px 0; line-height: 1.45; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-  .tile {
-    background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px;
-    display: flex; flex-direction: column; justify-content: space-between; min-height: 112px;
-    cursor: pointer; transition: 0.15s;
-  }
-  .tile:active { transform: scale(0.97); border-color: rgba(0, 240, 255, 0.4); }
+  .tile { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 112px; cursor: pointer; transition: 0.15s; }
+  .tile:active { transform: scale(0.97); border-color: rgba(0,240,255,0.4); }
   .tile.disabled { opacity: 0.45; pointer-events: none; }
   .tile-ico { width: 36px; height: 36px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--cyan); margin-bottom: 12px; }
   .tile-t { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
   .tile-s { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
-  .sec-h { font-size: 16px; font-weight: 800; margin: 0 0 14px 0; letter-spacing: -0.2px; }
-  .btn {
-    width: 100%; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 700; cursor: pointer;
-    border: 1px solid var(--border); background: var(--card-2); color: #fff; margin-bottom: 10px;
-    display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.15s;
-  }
+  .sec-h { font-size: 16px; font-weight: 800; margin: 0 0 14px 0; }
+  .btn { width: 100%; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: var(--card-2); color: #fff; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.15s; }
   .btn:active { transform: scale(0.98); }
-  .btn-main { background: linear-gradient(90deg, #2563eb 0%, #00d2ff 100%); border: none; color: #040811; font-weight: 800; box-shadow: 0 6px 22px rgba(0, 210, 255, 0.28); }
+  .btn-main { background: linear-gradient(90deg, #2563eb 0%, #00d2ff 100%); border: none; color: #040811; font-weight: 800; box-shadow: 0 6px 22px rgba(0,210,255,0.28); }
   .btn-win { background: var(--green); border: none; color: #022c22; font-weight: 800; }
+  .btn-bet { background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.4); color: var(--gold); padding: 9px 6px; font-size: 11px; border-radius: 10px; margin-top: 6px; margin-bottom: 0; }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  input { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--border); background: #090b10; color: #fff; margin-bottom: 10px; font-size: 14px; outline: none; }
+  input[type="text"], input[type="url"], input[type="number"] { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--border); background: #090b10; color: #fff; margin-bottom: 10px; font-size: 14px; outline: none; }
   input:focus { border-color: var(--cyan); }
   .duel-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
   .vid-box { background: #000; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); position: relative; }
   .vid-head { padding: 10px; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%); position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
   .vid-name { font-size: 12px; font-weight: 700; max-width: 68%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .vid-pct { background: rgba(0, 240, 255, 0.22); border: 1px solid var(--cyan); color: var(--cyan); padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; }
-  video { width: 100%; height: 275px; object-fit: cover; display: block; background: #050608; }
+  .vid-pct { background: rgba(0,240,255,0.22); border: 1px solid var(--cyan); color: var(--cyan); padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+  video { width: 100%; height: 265px; object-fit: cover; display: block; background: #050608; }
   .vote-row { display: grid; grid-template-columns: 1fr 0.72fr 1fr; gap: 8px; }
   .vote-row button { padding: 13px 4px; font-size: 12px; margin: 0; }
+  .bet-row { display: grid; grid-template-columns: 1fr 0.72fr 1fr; gap: 8px; }
   .bracket-scroll { overflow-x: auto; padding-bottom: 6px; }
   .bracket { display: flex; gap: 14px; min-width: 560px; align-items: center; }
   .col { display: flex; flex-direction: column; justify-content: space-around; flex: 1; gap: 12px; }
   .pair-card { background: #0a0c12; border: 1px solid var(--border); border-radius: 12px; padding: 6px; }
   .slot { padding: 7px 9px; border-radius: 8px; background: var(--card-2); margin: 3px 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .slot.on { color: #fff; border-left: 3px solid var(--cyan); font-weight: 600; }
-  .nav-bar {
-    position: fixed; bottom: 0; left: 0; right: 0; background: rgba(12, 14, 20, 0.92);
-    backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 8px 18px 8px; z-index: 50;
-  }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); z-index: 100; display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
+  .modal-box { background: #121520; border: 1px solid rgba(251,191,36,0.35); border-radius: 22px; padding: 20px; width: 100%; max-width: 440px; margin-bottom: 12px; }
+  input[type="range"] { width: 100%; accent-color: var(--gold); margin: 14px 0; }
+  .nav-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(12,14,20,0.92); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 8px 18px 8px; z-index: 50; }
   .nav-item { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
   .nav-item.active { color: var(--cyan); }
   .loader { text-align: center; padding: 70px 20px; color: var(--muted); font-size: 14px; }
@@ -103,34 +78,26 @@
 </div>
 
 <div id="screen-loading" class="loader">Подключение к арене...</div>
-
 <div id="screen-sub" class="card hidden" style="text-align:center;">
-  <h3 class="sec-h" style="justify-content:center;">Доступ закрыт</h3>
-  <p style="color:#94a3b8;font-size:13px;line-height:1.5;">Выполните обязательную подписку на спонсоров в боте, чтобы открыть доступ к турнирам.</p>
+  <h3 class="sec-h">Доступ закрыт</h3>
+  <p style="color:#94a3b8;font-size:13px;">Выполните обязательную подписку на спонсоров в боте.</p>
   <button class="btn btn-main" onclick="if(tg)tg.close()">Вернуться в бота</button>
 </div>
 <div id="screen-menu" class="hidden">
   <div class="hero">
     <span class="hero-kicker">Сезон видео-дуэлей</span>
     <h2 class="hero-h">Выбирай лучшие видео и забирай призы</h2>
-    <p class="hero-p">Голосуй за ролики, которые хочется досмотреть до конца, или подай заявку в турнирную сетку на 8 мест.</p>
+    <p class="hero-p">Голосуй за ролики, ставь звезды на фаворитов в 1/4 финала или подавай заявку в сетку на 8 мест.</p>
     <button class="btn btn-main" style="margin:0;" onclick="openTournaments()">Смотреть турниры</button>
   </div>
-
   <div class="grid-2">
     <div id="tile-apply" class="tile" onclick="openApply()">
       <div class="tile-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
-      <div>
-        <div class="tile-t">Подать заявку</div>
-        <div class="tile-s"><span id="dot-app" style="width:6px;height:6px;border-radius:50%;background:var(--green);"></span><span id="txt-app">Открыто</span></div>
-      </div>
+      <div><div class="tile-t">Подать заявку</div><div class="tile-s"><span id="dot-app" style="width:6px;height:6px;border-radius:50%;background:var(--green);"></span><span id="txt-app">Открыто</span></div></div>
     </div>
     <div class="tile" onclick="openProfile()">
       <div class="tile-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-      <div>
-        <div class="tile-t">Статистика</div>
-        <div class="tile-s">Профиль и победы</div>
-      </div>
+      <div><div class="tile-t">Профиль</div><div class="tile-s">Баланс и статистика</div></div>
     </div>
   </div>
 </div>
@@ -139,7 +106,7 @@
   <h3 class="sec-h">Заявка на участие</h3>
   <input type="text" id="inp-app-name" placeholder="Никнейм участника">
   <input type="url" id="inp-app-tiktok" placeholder="Ссылка на видео TikTok">
-  <label style="display:flex;gap:10px;font-size:12px;color:#94a3b8;margin-bottom:16px;align-items:flex-start;line-height:1.4;">
+  <label style="display:flex;gap:10px;font-size:12px;color:#94a3b8;margin-bottom:16px;align-items:flex-start;">
     <input type="checkbox" id="chk-rules" style="width:16px;height:16px;margin-top:2px;accent-color:var(--cyan);">
     <span>Я подтверждаю, что видео является полностью созданным мною и в случае нарушения готов понести наказание.</span>
   </label>
@@ -147,14 +114,11 @@
   <button class="btn" onclick="navTo('screen-menu')">Отменить</button>
 </div>
 
-<div id="screen-tournaments" class="hidden">
-  <h3 class="sec-h">Активные турниры</h3>
-  <div id="tournaments-list"></div>
-</div>
+<div id="screen-tournaments" class="hidden"><h3 class="sec-h">Активные турниры</h3><div id="tournaments-list"></div></div>
 
 <div id="screen-duel" class="hidden">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-    <span id="duel-round-title" style="font-weight:800;font-size:13px;color:var(--cyan);letter-spacing:1px;">1/4 ФИНАЛА</span>
+    <span id="duel-round-title" style="font-weight:800;font-size:13px;color:var(--cyan);">1/4 ФИНАЛА</span>
     <span id="duel-counter" style="font-size:12px;font-weight:700;color:#94a3b8;background:var(--card-2);padding:4px 10px;border-radius:8px;">Пара 1 / 4</span>
   </div>
   <div class="duel-wrap">
@@ -172,12 +136,25 @@
     <button class="btn" onclick="castVote(0)">Пропустить</button>
     <button class="btn btn-main" onclick="castVote(2)">Выбрать это</button>
   </div>
+  <div id="bet-btns-row" class="bet-row">
+    <button class="btn btn-bet" onclick="openBetModal(1)">Поставить ставку</button>
+    <div></div>
+    <button class="btn btn-bet" onclick="openBetModal(2)">Поставить ставку</button>
+  </div>
   <button id="btn-next-pair" class="btn btn-win hidden" style="margin-top:10px;" onclick="nextPair()">Следующие участники</button>
   <div class="card" style="margin-top:16px;"><h4 class="sec-h" style="font-size:14px;">Турнирная сетка</h4><div id="bracket-container" class="bracket-scroll"></div></div>
 </div>
 
 <div id="screen-profile" class="card hidden">
   <h3 class="sec-h">Профиль игрока</h3>
+  <div style="background:linear-gradient(135deg,#181c2b,#10131e);border:1px solid rgba(251,191,36,0.35);border-radius:16px;padding:16px;margin-bottom:16px;">
+    <span style="font-size:11px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:1px;">Баланс выигрышей</span>
+    <div style="font-size:26px;font-weight:900;color:#fff;margin:4px 0 12px 0;"><span id="prof-stars">0</span> ⭐</div>
+    <div style="display:flex;gap:8px;">
+      <input type="number" id="inp-wd-amount" placeholder="Сумма (от 15 ⭐)" style="margin:0;flex:1;">
+      <button class="btn" style="margin:0;width:auto;padding:0 16px;background:var(--gold);color:#000;border:none;" onclick="requestWithdraw()">Вывести</button>
+    </div>
+  </div>
   <input type="text" id="inp-prof-name" placeholder="Отображаемое имя">
   <button class="btn btn-main" onclick="saveProfile()">Сохранить имя</button>
   <div class="grid-2" style="margin-top:14px;margin-bottom:0;">
@@ -187,7 +164,7 @@
 </div>
 
 <div id="screen-admin" class="hidden">
-  <div class="card"><h3 class="sec-h">Прием заявок</h3><button id="btn-toggle-apps" class="btn" onclick="toggleApps()">Переключить статус</button></div>
+  <div class="card"><h3 class="sec-h">Прием заявок</h3><button id="btn-toggle-apps" class="btn" onclick="toggleApps()">Переключить</button></div>
   <div class="card">
     <h3 class="sec-h">Запуск турнира (8 слотов)</h3>
     <input type="text" id="adm-t-title" placeholder="Название турнира">
@@ -199,6 +176,26 @@
   <div class="card"><h3 class="sec-h">Управление этапами</h3><div id="adm-tournaments-list"></div></div>
 </div>
 
+<div id="bet-modal" class="modal-bg hidden">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <b style="font-size:16px;color:var(--gold);">Ставка на чемпиона</b>
+      <span style="font-size:12px;color:var(--muted);" id="bet-target-name">Участник</span>
+    </div>
+    <p style="font-size:12px;color:#94a3b8;margin:0 0 10px 0;">Ставки принимаются только в 1/4. Если видео вылетит, ставка сгорает.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:13px;color:var(--muted);">Размер ставки:</span>
+      <b style="font-size:20px;color:#fff;"><span id="bet-val-lbl">10</span> ⭐</b>
+    </div>
+    <input type="range" id="bet-slider" min="1" max="500" value="10" oninput="updateBetCalc()">
+    <div style="background:#0a0c12;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px;font-size:13px;">
+      Если это видео победит в финале, вы получите: <b style="color:var(--green);font-size:15px;">≈ <span id="bet-est-win">10</span> ⭐</b>
+    </div>
+    <button class="btn" style="background:var(--gold);color:#000;border:none;" onclick="confirmBet()">Поставить <span id="bet-btn-amt">10</span> ⭐</button>
+    <button class="btn" style="margin-bottom:0;" onclick="closeBetModal()">Закрыть</button>
+  </div>
+</div>
+
 <div id="bottom-nav" class="nav-bar hidden">
   <button id="nav-menu" class="nav-item active" onclick="navTo('screen-menu')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Главная</button>
   <button id="nav-tour" class="nav-item" onclick="openTournaments()"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>Турниры</button>
@@ -206,7 +203,7 @@
   <button id="nav-adm" class="nav-item hidden" onclick="openAdmin()"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Админ</button>
 </div>
 <script>
-  const API_URL = "https://" + "vcetkearena." + "serveousercontent.com";
+const API_URL = "https://" + "vcetkearena." + "serveousercontent.com";
 const _origFetch = window.fetch;
 window.fetch = (url, opts = {}) => {
   opts.headers = { ...(opts.headers || {}), 'serveo-no-browser-warning': 'true' };
@@ -215,9 +212,10 @@ window.fetch = (url, opts = {}) => {
 let tg = null, user = { id: 6627751898, username: "admin", first_name: "Admin" };
 let appState = { isAdmin: false, appsOpen: true, userData: {} };
 let currentTournamentId = null, currentRound = 1, pairsList = [], currentPairIdx = 0;
+let poolData = { total: 0, by_slot: {} }, selectedBetSlot = null;
 
 function navTo(id) {
-  document.querySelectorAll('body > div:not(.topbar):not(.nav-bar)').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('body > div:not(.topbar):not(.nav-bar):not(.modal-bg)').forEach(el => el.classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden');
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
   if (id === 'screen-menu') document.getElementById('nav-menu').classList.add('active');
@@ -241,9 +239,7 @@ async function initApp() {
     document.getElementById('top-name').innerText = data.user.display_name || user.first_name;
     document.getElementById('bottom-nav').classList.remove('hidden');
     updateMenuUI(); navTo('screen-menu');
-  } catch (e) {
-    document.getElementById('screen-loading').innerText = "Ошибка сети. Проверь туннель на сервере.";
-  }
+  } catch (e) { document.getElementById('screen-loading').innerText = "Ошибка сети."; }
 }
 
 function updateMenuUI() {
@@ -260,15 +256,35 @@ async function submitApplication() {
   if (!name || !tiktok) return alertBox("Заполните никнейм и ссылку.");
   if (!document.getElementById('chk-rules').checked) return alertBox("Подтвердите авторство видео.");
   const res = await fetch(`${API_URL}/api/apply`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ user_id: user.id, username: user.username || '', name, tiktok_url: tiktok }) });
-  if (res.ok) { alertBox("Заявка отправлена на проверку."); document.getElementById('inp-app-name').value = ''; document.getElementById('inp-app-tiktok').value = ''; navTo('screen-menu'); }
+  if (res.ok) { alertBox("Заявка отправлена."); document.getElementById('inp-app-name').value = ''; document.getElementById('inp-app-tiktok').value = ''; navTo('screen-menu'); }
   else alertBox("Ошибка отправки.");
 }
 
-function openProfile() {
+async function openProfile() {
+  const res = await fetch(`${API_URL}/api/init/${user.id}`);
+  const data = await res.json();
+  appState.userData = data.user;
+  document.getElementById('prof-stars').innerText = appState.userData.stars_balance || 0;
   document.getElementById('inp-prof-name').value = appState.userData.display_name || '';
   document.getElementById('stat-played').innerText = appState.userData.tournaments_played || 0;
   document.getElementById('stat-guessed').innerText = appState.userData.guessed_winners || 0;
   navTo('screen-profile');
+}
+
+async function requestWithdraw() {
+  const amt = parseInt(document.getElementById('inp-wd-amount').value);
+  const bal = appState.userData.stars_balance || 0;
+  if (!amt || amt < 15) return alertBox("Минимальная сумма вывода — 15 звезд.");
+  if (amt > bal) return alertBox("Недостаточно звезд на балансе.");
+  const res = await fetch(`${API_URL}/api/withdraw`, {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ user_id: user.id, username: user.username || '', amount: amt })
+  });
+  if (res.ok) {
+    alertBox("Заявка на вывод отправлена администратору!");
+    document.getElementById('inp-wd-amount').value = '';
+    openProfile();
+  } else alertBox("Ошибка при создании заявки на вывод.");
 }
 
 async function saveProfile() {
@@ -284,12 +300,17 @@ async function openTournaments() {
   list.innerHTML = data.length ? "" : "<div class='card' style='text-align:center;color:var(--muted);font-size:13px;'>Активных турниров пока нет</div>";
   data.forEach(t => {
     const isFin = t.status === 'finished', rName = t.current_round === 1 ? '1/4 ФИНАЛА' : (t.current_round === 2 ? 'ПОЛУФИНАЛ' : 'ФИНАЛ');
-    list.innerHTML += `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><b style="font-size:16px;">${t.title}</b><span style="font-size:10px;font-weight:800;padding:4px 8px;border-radius:6px;background:rgba(0,240,255,0.12);color:var(--cyan);">${isFin ? 'ЗАВЕРШЕН' : rName}</span></div><div style="font-size:13px;color:#94a3b8;margin-bottom:14px;line-height:1.5;">Призовой фонд: <b style="color:#fff;">${t.prize}</b><br>Окончание: <span style="color:#e2e8f0;">${t.end_date}</span></div><button class="btn btn-main" style="margin:0;" onclick="startVoting(${t.id})">${isFin ? 'Посмотреть сетку' : 'Голосовать за участников'}</button></div>`;
+    list.innerHTML += `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><b style="font-size:16px;">${t.title}</b><span style="font-size:10px;font-weight:800;padding:4px 8px;border-radius:6px;background:rgba(0,240,255,0.12);color:var(--cyan);">${isFin ? 'ЗАВЕРШЕН' : rName}</span></div><div style="font-size:13px;color:#94a3b8;margin-bottom:14px;">Приз: <b style="color:#fff;">${t.prize}</b><br>Окончание: ${t.end_date}</div><button class="btn btn-main" style="margin:0;" onclick="startVoting(${t.id})">${isFin ? 'Посмотреть сетку' : 'Голосовать за участников'}</button></div>`;
   });
 }
 async function startVoting(tId) {
   currentTournamentId = tId;
-  const res = await fetch(`${API_URL}/api/tournament/${tId}/pairs/${user.id}`); const data = await res.json();
+  const [resPairs, resPool] = await Promise.all([
+    fetch(`${API_URL}/api/tournament/${tId}/pairs/${user.id}`),
+    fetch(`${API_URL}/api/tournament/${tId}/pool`)
+  ]);
+  const data = await resPairs.json();
+  poolData = await resPool.json();
   currentRound = data.round; pairsList = data.pairs; currentPairIdx = 0;
   renderBracket(data.bracket); navTo('screen-duel'); renderCurrentPair();
 }
@@ -300,12 +321,55 @@ function renderCurrentPair() {
   const pair = pairsList[currentPairIdx];
   document.getElementById('p1-name').innerText = pair.p1.name; document.getElementById('p2-name').innerText = pair.p2.name;
   document.getElementById('vid-1').src = API_URL + pair.p1.video; document.getElementById('vid-2').src = API_URL + pair.p2.video;
+  document.getElementById('bet-btns-row').classList.toggle('hidden', currentRound !== 1);
   const p1Pct = document.getElementById('p1-pct'), p2Pct = document.getElementById('p2-pct'), voteBtns = document.getElementById('vote-btns'), nextBtn = document.getElementById('btn-next-pair');
   if (pair.voted !== null) {
     p1Pct.innerText = pair.pct1 + "%"; p2Pct.innerText = pair.pct2 + "%";
     p1Pct.classList.remove('hidden'); p2Pct.classList.remove('hidden'); voteBtns.classList.add('hidden'); nextBtn.classList.remove('hidden');
   } else {
     p1Pct.classList.add('hidden'); p2Pct.classList.add('hidden'); voteBtns.classList.remove('hidden'); nextBtn.classList.add('hidden');
+  }
+}
+
+function openBetModal(side) {
+  const pair = pairsList[currentPairIdx];
+  const target = side === 1 ? pair.p1 : pair.p2;
+  selectedBetSlot = target.slot;
+  document.getElementById('bet-target-name').innerText = target.name;
+  document.getElementById('bet-slider').value = 10;
+  updateBetCalc();
+  document.getElementById('bet-modal').classList.remove('hidden');
+}
+
+function closeBetModal() { document.getElementById('bet-modal').classList.add('hidden'); }
+
+function updateBetCalc() {
+  const amt = parseInt(document.getElementById('bet-slider').value) || 1;
+  document.getElementById('bet-val-lbl').innerText = amt;
+  document.getElementById('bet-btn-amt').innerText = amt;
+  const newTotal = (poolData.total || 0) + amt;
+  const newSlotPool = (poolData.by_slot[String(selectedBetSlot)] || 0) + amt;
+  const est = Math.floor((amt / newSlotPool) * (newTotal * 0.90));
+  document.getElementById('bet-est-win').innerText = Math.max(est, amt);
+}
+
+async function confirmBet() {
+  const amt = parseInt(document.getElementById('bet-slider').value) || 1;
+  const res = await fetch(`${API_URL}/api/bet/invoice`, {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ user_id: user.id, tournament_id: currentTournamentId, slot_num: selectedBetSlot, amount: amt })
+  });
+  const data = await res.json();
+  if (!res.ok) return alertBox(data.detail || "Ошибка создания счета");
+  closeBetModal();
+  if (tg && tg.openInvoice) {
+    tg.openInvoice(data.invoice_link, async (status) => {
+      if (status === 'paid') {
+        alertBox(`Ставка ${amt} ⭐ успешно оплачена!`);
+        const r = await fetch(`${API_URL}/api/tournament/${currentTournamentId}/pool`);
+        poolData = await r.json();
+      }
+    });
   }
 }
 
@@ -354,11 +418,11 @@ async function createTournament() {
     if (!tt && fileInput.files.length) fd.append("files", fileInput.files[0]);
   }
   fd.append("participants_json", JSON.stringify(parts));
-  const btn = document.getElementById('btn-create-t'); btn.disabled = true; btn.innerText = "Отправка данных...";
+  const btn = document.getElementById('btn-create-t'); btn.disabled = true; btn.innerText = "Отправка...";
   try {
     const res = await fetch(`${API_URL}/api/admin/create_tournament`, { method: 'POST', body: fd });
     if (!res.ok) throw new Error(await res.text());
-    alertBox("Турнир принят! Видео скачиваются в фоне, бот пришлет уведомление в ЛС через ~30 сек.");
+    alertBox("Турнир принят! Видео скачиваются в фоне.");
   } catch (e) { alertBox("Ошибка: " + e.message); }
   finally { btn.disabled = false; btn.innerText = "Запустить турнир"; }
 }
@@ -374,7 +438,7 @@ async function loadAdminTournaments() {
 
 async function advanceRound(tId) {
   await fetch(`${API_URL}/api/admin/advance_round/${tId}?admin_id=${user.id}`, { method: 'POST' });
-  alertBox("Этап успешно переключен."); loadAdminTournaments();
+  alertBox("Этап переключен."); loadAdminTournaments();
 }
 setTimeout(initApp, 300);
 </script>
