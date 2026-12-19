@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>vCETKE TOURNAMENT</title>
-<script src="https://telegram.org"></script>
+<script>
+  var s = document.createElement('script');
+  s.src = 'https://' + 'telegram.org' + '/js/telegram-web-app.js';
+  document.head.appendChild(s);
+</script>
 <style>
   :root { --bg: #0f1117; --card: #1a1d27; --accent: #3b82f6; --accent2: #06b6d4; --text: #ffffff; --muted: #9ca3af; }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
@@ -43,45 +47,45 @@
 <div id="screen-sub" class="card hidden" style="text-align:center;">
   <h3>🔒 Доступ закрыт</h3>
   <p style="color:var(--muted);font-size:14px;">Выполни обязательную подписку в боте.</p>
-  <button class="btn btn-primary" onclick="tg.close()">Вернуться в бота</button>
+  <button class="btn btn-primary" onclick="if(tg)tg.close()">Вернуться в бота</button>
 </div>
 <div id="screen-menu" class="hidden">
-  <button id="btn-go-apply" class="btn" onclick="openApply()">🎬 Подать заявку на участие <span id="app-status-badge" class="badge"></span></button>
-  <button class="btn btn-primary" onclick="openTournaments()">🔥 Голосовать за участников</button>
+  <button id="btn-go-apply" class="btn" onclick="openApply()">🎬 Подать заявку <span id="app-status-badge" class="badge"></span></button>
+  <button class="btn btn-primary" onclick="openTournaments()">🔥 Голосовать</button>
   <button class="btn" onclick="openProfile()">👤 Профиль</button>
-  <button id="btn-go-admin" class="btn hidden" style="border-color:#eab308;color:#facc15;" onclick="openAdmin()">⚙️ Админ-панель</button>
+  <button id="btn-go-admin" class="btn hidden" style="border-color:#eab308;color:#facc15;" onclick="openAdmin()">⚙️ Админка</button>
 </div>
 
 <div id="screen-apply" class="card hidden">
-  <h3>📝 Заявка на турнир</h3>
-  <input type="text" id="inp-app-name" placeholder="Твой ник / имя участника">
-  <input type="url" id="inp-app-tiktok" placeholder="Ссылка на видео в TikTok">
+  <h3>📝 Заявка на участие</h3>
+  <input type="text" id="inp-app-name" placeholder="Твой ник">
+  <input type="url" id="inp-app-tiktok" placeholder="Ссылка на TikTok">
   <label style="display:flex;gap:8px;font-size:12px;color:var(--muted);margin-bottom:14px;align-items:flex-start;">
     <input type="checkbox" id="chk-rules" style="width:auto;margin-top:2px;">
-    <span>Я подтверждаю, что видео является полностью созданным мною и в случае нарушения готов понести наказание.</span>
+    <span>Подтверждаю авторство видео и готов нести ответственность за нарушения.</span>
   </label>
   <button class="btn btn-primary" onclick="submitApplication()">Отправить</button>
   <button class="btn" onclick="showScreen('screen-menu')">Отменить</button>
 </div>
 
 <div id="screen-tournaments" class="hidden">
-  <h3>🏆 Активные турниры</h3>
+  <h3>🏆 Турниры</h3>
   <div id="tournaments-list"></div>
-  <button class="btn" onclick="showScreen('screen-menu')">← Назад в меню</button>
+  <button class="btn" onclick="showScreen('screen-menu')">← Назад</button>
 </div>
 
 <div id="screen-duel" class="hidden">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-    <span id="duel-round-title" style="font-weight:bold;color:var(--accent2);">Раунд 1/4</span>
-    <span id="duel-counter" style="font-size:13px;color:var(--muted);">Пара 1 из 4</span>
+    <span id="duel-round-title" style="font-weight:bold;color:var(--accent2);">1/4</span>
+    <span id="duel-counter" style="font-size:13px;color:var(--muted);">1 / 4</span>
   </div>
   <div class="duel-grid">
     <div class="video-box">
-      <div class="video-header"><span id="p1-name">Участник 1</span><span id="p1-pct" class="hidden" style="color:#4ade80;">50%</span></div>
+      <div class="video-header"><span id="p1-name">1</span><span id="p1-pct" class="hidden" style="color:#4ade80;">50%</span></div>
       <video id="vid-1" controls playsinline preload="metadata"></video>
     </div>
     <div class="video-box">
-      <div class="video-header"><span id="p2-name">Участник 2</span><span id="p2-pct" class="hidden" style="color:#4ade80;">50%</span></div>
+      <div class="video-header"><span id="p2-name">2</span><span id="p2-pct" class="hidden" style="color:#4ade80;">50%</span></div>
       <video id="vid-2" controls playsinline preload="metadata"></video>
     </div>
   </div>
@@ -91,46 +95,43 @@
     <button class="btn btn-primary" onclick="castVote(2)">Выбрать это</button>
   </div>
   <button id="btn-next-pair" class="btn btn-success hidden" style="margin-top:10px;" onclick="nextPair()">Следующие участники →</button>
-  <div class="card" style="margin-top:16px;"><h4 style="margin:0 0 10px 0;">📊 Турнирная сетка</h4><div id="bracket-container" class="bracket-wrap"></div></div>
-  <button class="btn" onclick="openTournaments()">← К списку турниров</button>
+  <div class="card" style="margin-top:16px;"><h4 style="margin:0 0 10px 0;">📊 Сетка</h4><div id="bracket-container" class="bracket-wrap"></div></div>
+  <button class="btn" onclick="openTournaments()">← К турнирам</button>
 </div>
-<div id="screen-profile" class="card hidden">
-  <h3>👤 Мой профиль</h3>
-  <label style="font-size:12px;color:var(--muted);">Отображаемое имя:</label>
-  <input type="text" id="inp-prof-name">
-  <button class="btn btn-primary" onclick="saveProfile()">Сохранить имя</button>
+  <div id="screen-profile" class="card hidden">
+  <h3>👤 Профиль</h3>
+  <input type="text" id="inp-prof-name" placeholder="Имя">
+  <button class="btn btn-primary" onclick="saveProfile()">Сохранить</button>
   <div style="margin-top:14px;padding-top:14px;border-top:1px solid #2d3244;font-size:14px;">
-    <p>🎬 Турниров принято участие: <b id="stat-played">0</b></p>
-    <p>🎯 Угадано победителей пар: <b id="stat-guessed">0</b></p>
+    <p>🎬 Участий: <b id="stat-played">0</b></p>
+    <p>🎯 Угадано: <b id="stat-guessed">0</b></p>
   </div>
-  <button class="btn" onclick="showScreen('screen-menu')">← Назад в меню</button>
+  <button class="btn" onclick="showScreen('screen-menu')">← Назад</button>
 </div>
 
 <div id="screen-admin" class="hidden">
   <div class="card">
-    <h3>⚙️ Управление приемом заявок</h3>
-    <button id="btn-toggle-apps" class="btn" onclick="toggleApps()">Переключить статус</button>
+    <h3>⚙️ Прием заявок</h3>
+    <button id="btn-toggle-apps" class="btn" onclick="toggleApps()">Статус</button>
   </div>
   <div class="card">
-    <h3>➕ Создать турнир (8 участников)</h3>
-    <input type="text" id="adm-t-title" placeholder="Название турнира (напр. Кубок #1)">
-    <input type="text" id="adm-t-prize" placeholder="Призовой фонд (напр. 500 Stars)">
-    <input type="text" id="adm-t-date" placeholder="Дата окончания раунда (напр. 25.12 20:00)">
+    <h3>➕ Новый турнир (8 слотов)</h3>
+    <input type="text" id="adm-t-title" placeholder="Название">
+    <input type="text" id="adm-t-prize" placeholder="Приз">
+    <input type="text" id="adm-t-date" placeholder="Дата конца">
     <div id="adm-participants"></div>
-    <button id="btn-create-t" class="btn btn-primary" onclick="createTournament()">🚀 Запустить турнир</button>
+    <button id="btn-create-t" class="btn btn-primary" onclick="createTournament()">🚀 Запустить</button>
   </div>
   <div class="card">
-    <h3>🏁 Управление активными турнирами</h3>
+    <h3>🏁 Активные турниры</h3>
     <div id="adm-tournaments-list"></div>
   </div>
-  <button class="btn" onclick="showScreen('screen-menu')">← Назад в меню</button>
+  <button class="btn" onclick="showScreen('screen-menu')">← Назад</button>
 </div>
 
 <script>
-const API_URL = "https://trycloudflare.com";
-const tg = window.Telegram.WebApp;
-tg.expand();
-const user = tg.initDataUnsafe?.user || { id: 6627751898, username: "admin", first_name: "Admin" };
+const API_URL = "https://" + "directly-interest-missing-harry." + "trycloudflare.com";
+let tg = null, user = { id: 6627751898, username: "admin", first_name: "Admin" };
 let appState = { isAdmin: false, appsOpen: true, userData: {} };
 let currentTournamentId = null, currentRound = 1, pairsList = [], currentPairIdx = 0;
 
@@ -139,7 +140,16 @@ function showScreen(id) {
   document.getElementById(id).classList.remove('hidden');
 }
 
+function alertBox(msg) {
+  if (tg && tg.showAlert) tg.showAlert(msg); else alert(msg);
+}
+
 async function initApp() {
+  if (window.Telegram && window.Telegram.WebApp) {
+    tg = window.Telegram.WebApp;
+    tg.expand();
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user) user = tg.initDataUnsafe.user;
+  }
   try {
     const res = await fetch(`${API_URL}/api/init/${user.id}?username=${user.username || ''}&first_name=${encodeURIComponent(user.first_name || 'Игрок')}`);
     const data = await res.json();
@@ -147,10 +157,10 @@ async function initApp() {
     appState.isAdmin = data.is_admin; appState.appsOpen = data.applications_open; appState.userData = data.user;
     updateMenuUI(); showScreen('screen-menu');
   } catch (e) {
-    document.getElementById('screen-loading').innerText = "Ошибка соединения с сервером!";
+    document.getElementById('screen-loading').innerText = "Ошибка сети. Проверь туннель на сервере!";
   }
 }
-  function updateMenuUI() {
+function updateMenuUI() {
   const badge = document.getElementById('app-status-badge');
   const btnApply = document.getElementById('btn-go-apply');
   if (appState.appsOpen) { badge.innerText = "Открыто"; badge.className = "badge badge-open"; btnApply.disabled = false; }
@@ -159,24 +169,24 @@ async function initApp() {
 }
 
 function openApply() {
-  if (!appState.appsOpen) return tg.showAlert("Прием заявок закрыт!");
+  if (!appState.appsOpen) return alertBox("Прием заявок закрыт!");
   showScreen('screen-apply');
 }
 
 async function submitApplication() {
   const name = document.getElementById('inp-app-name').value.trim();
   const tiktok = document.getElementById('inp-app-tiktok').value.trim();
-  if (!name || !tiktok) return tg.showAlert("Заполни имя и ссылку!");
-  if (!document.getElementById('chk-rules').checked) return tg.showAlert("Поставь галочку согласия!");
+  if (!name || !tiktok) return alertBox("Заполни имя и ссылку!");
+  if (!document.getElementById('chk-rules').checked) return alertBox("Поставь галочку!");
   const res = await fetch(`${API_URL}/api/apply`, {
     method: 'POST', headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({ user_id: user.id, username: user.username || '', name, tiktok_url: tiktok })
   });
   if (res.ok) {
-    tg.showAlert("✅ Заявка отправлена!");
+    alertBox("✅ Заявка отправлена!");
     document.getElementById('inp-app-name').value = ''; document.getElementById('inp-app-tiktok').value = '';
     showScreen('screen-menu');
-  } else tg.showAlert("Ошибка при отправке.");
+  } else alertBox("Ошибка отправки.");
 }
 
 function openProfile() {
@@ -193,7 +203,7 @@ async function saveProfile() {
     method: 'POST', headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({ user_id: user.id, display_name: name })
   });
-  appState.userData.display_name = name; tg.showAlert("✅ Имя сохранено!");
+  appState.userData.display_name = name; alertBox("✅ Сохранено!");
 }
 
 async function openTournaments() {
@@ -202,11 +212,11 @@ async function openTournaments() {
   list.innerHTML = "<div class='loader'>Загрузка...</div>";
   const res = await fetch(`${API_URL}/api/tournaments`);
   const data = await res.json();
-  list.innerHTML = data.length ? "" : "<p style='color:var(--muted);text-align:center;'>Пока нет турниров.</p>";
+  list.innerHTML = data.length ? "" : "<p style='color:var(--muted);text-align:center;'>Нет турниров.</p>";
   data.forEach(t => {
     const isFin = t.status === 'finished';
-    const rName = t.current_round === 1 ? '1/4 финала' : (t.current_round === 2 ? 'Полуфинал' : 'Финал');
-    list.innerHTML += `<div class="card"><div style="display:flex;justify-content:space-between;"><b>${t.title}</b><span class="badge ${isFin ? 'badge-closed' : 'badge-open'}">${isFin ? 'Завершен' : rName}</span></div><p style="margin:8px 0;font-size:13px;color:var(--muted);">💰 Приз: <b style="color:#fff;">${t.prize}</b><br>⏳ Окончание: ${t.end_date}</p><button class="btn btn-primary" style="margin:0;" onclick="startVoting(${t.id})">${isFin ? '👀 Посмотреть сетку' : '🗳 Голосовать'}</button></div>`;
+    const rName = t.current_round === 1 ? '1/4' : (t.current_round === 2 ? '1/2' : 'Финал');
+    list.innerHTML += `<div class="card"><div style="display:flex;justify-content:space-between;"><b>${t.title}</b><span class="badge ${isFin ? 'badge-closed' : 'badge-open'}">${isFin ? 'Завершен' : rName}</span></div><p style="margin:8px 0;font-size:13px;color:var(--muted);">💰 Приз: <b style="color:#fff;">${t.prize}</b><br>⏳ Конец: ${t.end_date}</p><button class="btn btn-primary" style="margin:0;" onclick="startVoting(${t.id})">${isFin ? 'Сетка' : 'Голосовать'}</button></div>`;
   });
 }
 
@@ -217,9 +227,9 @@ async function startVoting(tId) {
   currentRound = data.round; pairsList = data.pairs; currentPairIdx = 0;
   renderBracket(data.bracket); showScreen('screen-duel'); renderCurrentPair();
 }
-function renderCurrentPair() {
-  document.getElementById('duel-round-title').innerText = currentRound === 1 ? '1/4 финала' : (currentRound === 2 ? '1/2 финала' : 'ФИНАЛ');
-  document.getElementById('duel-counter').innerText = `Пара ${currentPairIdx + 1} из ${pairsList.length}`;
+  function renderCurrentPair() {
+  document.getElementById('duel-round-title').innerText = currentRound === 1 ? '1/4' : (currentRound === 2 ? '1/2' : 'ФИНАЛ');
+  document.getElementById('duel-counter').innerText = `Пара ${currentPairIdx + 1}/${pairsList.length}`;
   const pair = pairsList[currentPairIdx];
   document.getElementById('p1-name').innerText = pair.p1.name; document.getElementById('p2-name').innerText = pair.p2.name;
   document.getElementById('vid-1').src = API_URL + pair.p1.video; document.getElementById('vid-2').src = API_URL + pair.p2.video;
@@ -244,21 +254,21 @@ async function castVote(slot) {
 
 function nextPair() {
   if (currentPairIdx + 1 < pairsList.length) { currentPairIdx++; renderCurrentPair(); }
-  else { tg.showAlert("🎉 Вы просмотрели все пары в этом раунде!"); openTournaments(); }
+  else { alertBox("🎉 Все пары просмотрены!"); openTournaments(); }
 }
 
 function renderBracket(br) {
   const r1 = br.round_1 || [], r2 = br.round_2 || [null,null,null,null], r3 = br.round_3 || [null,null], win = br.winner;
-  const s = (obj, num) => `<div class="slot-row ${obj ? 'slot-win' : ''}">${num ? num + '. ' : ''}${obj ? obj.name : 'Ожидание...'}</div>`;
-  document.getElementById('bracket-container').innerHTML = `<div class="bracket"><div class="round-col"><div class="match-box">${s(r1[0],1)}${s(r1[1],2)}</div><div class="match-box">${s(r1[2],3)}${s(r1[3],4)}</div><div class="match-box">${s(r1[4],5)}${s(r1[5],6)}</div><div class="match-box">${s(r1[6],7)}${s(r1[7],8)}</div></div><div class="round-col"><div class="match-box">${s(r2[0])}${s(r2[1])}</div><div class="match-box">${s(r2[2])}${s(r2[3])}</div></div><div class="round-col"><div class="match-box">${s(r3[0])}${s(r3[1])}</div></div><div class="round-col"><div class="match-box" style="border-color:#eab308;text-align:center;">🏆 ЧЕМПИОН<br>${s(win)}</div></div></div>`;
+  const s = (obj, num) => `<div class="slot-row ${obj ? 'slot-win' : ''}">${num ? num + '. ' : ''}${obj ? obj.name : '—'}</div>`;
+  document.getElementById('bracket-container').innerHTML = `<div class="bracket"><div class="round-col"><div class="match-box">${s(r1[0],1)}${s(r1[1],2)}</div><div class="match-box">${s(r1[2],3)}${s(r1[3],4)}</div><div class="match-box">${s(r1[4],5)}${s(r1[5],6)}</div><div class="match-box">${s(r1[6],7)}${s(r1[7],8)}</div></div><div class="round-col"><div class="match-box">${s(r2[0])}${s(r2[1])}</div><div class="match-box">${s(r2[2])}${s(r2[3])}</div></div><div class="round-col"><div class="match-box">${s(r3[0])}${s(r3[1])}</div></div><div class="round-col"><div class="match-box" style="border-color:#eab308;text-align:center;">🏆<br>${s(win)}</div></div></div>`;
 }
 
 async function openAdmin() {
   showScreen('screen-admin');
-  document.getElementById('btn-toggle-apps').innerText = appState.appsOpen ? "🟢 Заявки ОТКРЫТЫ (Нажми чтобы закрыть)" : "🔴 Заявки ЗАКРЫТЫ (Нажми чтобы открыть)";
+  document.getElementById('btn-toggle-apps').innerText = appState.appsOpen ? "🟢 Заявки ОТКРЫТЫ" : "🔴 Заявки ЗАКРЫТЫ";
   const pDiv = document.getElementById('adm-participants');
   if (!pDiv.innerHTML) {
-    for (let i = 1; i <= 8; i++) pDiv.innerHTML += `<div style="background:#12141c;padding:10px;border-radius:10px;margin-bottom:8px;border:1px solid #262a38;"><b style="font-size:13px;color:var(--accent2);">Участник #${i}</b><input type="text" id="p-name-${i}" placeholder="Имя участника #${i}" style="margin-top:6px;"><input type="url" id="p-tt-${i}" placeholder="Ссылка на TikTok (или файл ниже)"><input type="file" id="p-file-${i}" accept="video/mp4"></div>`;
+    for (let i = 1; i <= 8; i++) pDiv.innerHTML += `<div style="background:#12141c;padding:10px;border-radius:10px;margin-bottom:8px;border:1px solid #262a38;"><b style="font-size:13px;color:var(--accent2);">Слот #${i}</b><input type="text" id="p-name-${i}" placeholder="Имя #${i}" style="margin-top:6px;"><input type="url" id="p-tt-${i}" placeholder="Ссылка TikTok"><input type="file" id="p-file-${i}" accept="video/mp4"></div>`;
   }
   loadAdminTournaments();
 }
@@ -271,40 +281,41 @@ async function toggleApps() {
 
 async function createTournament() {
   const title = document.getElementById('adm-t-title').value.trim(), prize = document.getElementById('adm-t-prize').value.trim(), end_date = document.getElementById('adm-t-date').value.trim();
-  if (!title || !prize || !end_date) return tg.showAlert("Заполни название, приз и дату!");
+  if (!title || !prize || !end_date) return alertBox("Заполни поля!");
   const fd = new FormData(); fd.append("admin_id", user.id); fd.append("title", title); fd.append("prize", prize); fd.append("end_date", end_date);
   const parts = [];
   for (let i = 1; i <= 8; i++) {
     const name = document.getElementById(`p-name-${i}`).value.trim(), tt = document.getElementById(`p-tt-${i}`).value.trim(), fileInput = document.getElementById(`p-file-${i}`);
-    if (!name || (!tt && !fileInput.files.length)) return tg.showAlert(`Заполни Участника #${i}!`);
+    if (!name || (!tt && !fileInput.files.length)) return alertBox(`Заполни Слот #${i}!`);
     parts.push({ name, tiktok_url: tt });
     if (!tt && fileInput.files.length) fd.append("files", fileInput.files[0]);
   }
   fd.append("participants_json", JSON.stringify(parts));
-  const btn = document.getElementById('btn-create-t'); btn.disabled = true; btn.innerText = "⏳ Скачиваем видео...";
+  const btn = document.getElementById('btn-create-t'); btn.disabled = true; btn.innerText = "⏳ Скачиваем...";
   try {
     const res = await fetch(`${API_URL}/api/admin/create_tournament`, { method: 'POST', body: fd });
     if (!res.ok) throw new Error(await res.text());
-    tg.showAlert("✅ Турнир запущен!"); loadAdminTournaments();
-  } catch (e) { tg.showAlert("Ошибка: " + e.message); }
-  finally { btn.disabled = false; btn.innerText = "🚀 Запустить турнир"; }
+    alertBox("✅ Турнир запущен!"); loadAdminTournaments();
+  } catch (e) { alertBox("Ошибка: " + e.message); }
+  finally { btn.disabled = false; btn.innerText = "🚀 Запустить"; }
 }
 
 async function loadAdminTournaments() {
   const res = await fetch(`${API_URL}/api/tournaments`); const data = await res.json();
   const box = document.getElementById('adm-tournaments-list'); box.innerHTML = "";
   data.filter(t => t.status === 'active').forEach(t => {
-    const btnText = t.current_round === 1 ? "Перевести в 1/2" : (t.current_round === 2 ? "Перевести в ФИНАЛ" : "🏆 Завершить турнир");
+    const btnText = t.current_round === 1 ? "В 1/2 финала" : (t.current_round === 2 ? "В ФИНАЛ" : "🏆 Завершить");
     box.innerHTML += `<div style="background:#12141c;padding:10px;border-radius:10px;margin-bottom:8px;"><b>${t.title}</b> (Раунд ${t.current_round}/3)<button class="btn btn-success" style="margin-top:8px;margin-bottom:0;" onclick="advanceRound(${t.id})">${btnText}</button></div>`;
   });
 }
 
 async function advanceRound(tId) {
   await fetch(`${API_URL}/api/admin/advance_round/${tId}?admin_id=${user.id}`, { method: 'POST' });
-  tg.showAlert("✅ Раунд переключен!"); loadAdminTournaments();
+  alertBox("✅ Готово!"); loadAdminTournaments();
 }
-initApp();
+setTimeout(initApp, 300);
 </script>
 </body>
 </html>
+
 
