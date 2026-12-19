@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>vCETKE TOURNAMENT</title>
+<script src="https://telegram.org"></script>
+<style>
+  :root { --bg: #0f1117; --card: #1a1d27; --accent: #3b82f6; --accent2: #06b6d4; --text: #ffffff; --muted: #9ca3af; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; padding-bottom: 40px; }
+  .hidden { display: none !important; }
+  .header { text-align: center; margin-bottom: 20px; }
+  .header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+  .header span { color: var(--accent2); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 10px; color: #fff; background: var(--card); border: 1px solid #2d3244; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; }
+  .btn-success { background: #16a34a; border: none; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px; border: 1px solid #262a38; }
+  input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2d3244; background: #12141c; color: #fff; margin-bottom: 10px; font-size: 14px; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .badge-open { background: rgba(22,163,74,0.2); color: #4ade80; }
+  .badge-closed { background: rgba(220,38,38,0.2); color: #f87171; }
+  .duel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .video-box { background: #000; border-radius: 12px; overflow: hidden; border: 1px solid #2d3244; display: flex; flex-direction: column; }
+  .video-header { padding: 8px; font-size: 13px; font-weight: 600; background: #161923; display: flex; justify-content: space-between; }
+  video { width: 100%; height: 250px; object-fit: cover; background: #000; }
+  .vote-controls { display: grid; grid-template-columns: 1fr 0.8fr 1fr; gap: 6px; }
+  .vote-controls button { padding: 12px 4px; font-size: 12px; margin: 0; }
+  .bracket-wrap { overflow-x: auto; padding-bottom: 10px; }
+  .bracket { display: flex; gap: 14px; min-width: 560px; align-items: center; }
+  .round-col { display: flex; flex-direction: column; justify-content: space-around; flex: 1; gap: 12px; }
+  .match-box { background: #131620; border: 1px solid #2d344d; border-radius: 10px; padding: 6px; font-size: 12px; }
+  .slot-row { padding: 5px 8px; border-radius: 6px; background: #1c2030; margin: 3px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot-win { border-left: 3px solid var(--accent2); font-weight: bold; }
+  .loader { text-align: center; padding: 30px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="header"><h1>vCETKE</h1><span>TOURNAMENT</span></div>
+<div id="screen-loading" class="loader">Загрузка данных...</div>
+<div id="screen-sub" class="card hidden" style="text-align:center;">
+  <h3>🔒 Доступ закрыт</h3>
+  <p style="color:var(--muted);font-size:14px;">Выполни обязательную подписку в боте.</p>
+  <button class="btn btn-primary" onclick="tg.close()">Вернуться в бота</button>
+</div>
+<div id="screen-menu" class="hidden">
+  <button id="btn-go-apply" class="btn" onclick="openApply()">🎬 Подать заявку на участие <span id="app-status-badge" class="badge"></span></button>
+  <button class="btn btn-primary" onclick="openTournaments()">🔥 Голосовать за участников</button>
+  <button class="btn" onclick="openProfile()">👤 Профиль</button>
+  <button id="btn-go-admin" class="btn hidden" style="border-color:#eab308;color:#facc15;" onclick="openAdmin()">⚙️ Админ-панель</button>
+</div>
+
+<div id="screen-apply" class="card hidden">
+  <h3>📝 Заявка на турнир</h3>
+  <input type="text" id="inp-app-name" placeholder="Твой ник / имя участника">
+  <input type="url" id="inp-app-tiktok" placeholder="Ссылка на видео в TikTok">
+  <label style="display:flex;gap:8px;font-size:12px;color:var(--muted);margin-bottom:14px;align-items:flex-start;">
+    <input type="checkbox" id="chk-rules" style="width:auto;margin-top:2px;">
+    <span>Я подтверждаю, что видео является полностью созданным мною и в случае нарушения готов понести наказание.</span>
+  </label>
+  <button class="btn btn-primary" onclick="submitApplication()">Отправить</button>
+  <button class="btn" onclick="showScreen('screen-menu')">Отменить</button>
+</div>
+
+<div id="screen-tournaments" class="hidden">
+  <h3>🏆 Активные турниры</h3>
+  <div id="tournaments-list"></div>
+  <button class="btn" onclick="showScreen('screen-menu')">← Назад в меню</button>
+</div>
+
+<div id="screen-duel" class="hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <span id="duel-round-title" style="font-weight:bold;color:var(--accent2);">Раунд 1/4</span>
+    <span id="duel-counter" style="font-size:13px;color:var(--muted);">Пара 1 из 4</span>
+  </div>
+  <div class="duel-grid">
+    <div class="video-box">
+      <div class="video-header"><span id="p1-name">Участник 1</span><span id="p1-pct" class="hidden" style="color:#4ade80;">50%</span></div>
+      <video id="vid-1" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="video-box">
+      <div class="video-header"><span id="p2-name">Участник 2</span><span id="p2-pct" class="hidden" style="color:#4ade80;">50%</span></div>
+      <video id="vid-2" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+  <div id="vote-btns" class="vote-controls">
+    <button class="btn btn-primary" onclick="castVote(1)">Выбрать это</button>
+    <button class="btn" onclick="castVote(0)">Пропустить</button>
+    <button class="btn btn-primary" onclick="castVote(2)">Выбрать это</button>
+  </div>
+  <button id="btn-next-pair" class="btn btn-success hidden" style="margin-top:10px;" onclick="nextPair()">Следующие участники →</button>
+  <div class="card" style="margin-top:16px;"><h4 style="margin:0 0 10px 0;">📊 Турнирная сетка</h4><div id="bracket-container" class="bracket-wrap"></div></div>
+  <button class="btn" onclick="openTournaments()">← К списку турниров</button>
+</div>
+<div id="screen-profile" class="card hidden">
+  <h3>👤 Мой профиль</h3>
+  <label style="font-size:12px;color:var(--muted);">Отображаемое имя:</label>
+  <input type="text" id="inp-prof-name">
+  <button class="btn btn-primary" onclick="saveProfile()">Сохранить имя</button>
+  <div style="margin-top:14px;padding-top:14px;border-top:1px solid #2d3244;font-size:14px;">
+    <p>🎬 Турниров принято участие: <b id="stat-played">0</b></p>
+    <p>🎯 Угадано победителей пар: <b id="stat-guessed">0</b></p>
+  </div>
+  <button class="btn" onclick="showScreen('screen-menu')">← Назад в меню</button>
+</div>
+
+<div id="screen-admin" class="hidden">
+  <div class="card">
+    <h3>⚙️ Управление приемом заявок</h3>
+    <button id="btn-toggle-apps" class="btn" onclick="toggleApps()">Переключить статус</button>
+  </div>
+  <div class="card">
+    <h3>➕ Создать турнир (8 участников)</h3>
+    <input type="text" id="adm-t-title" placeholder="Название турнира (напр. Кубок #1)">
+    <input type="text" id="adm-t-prize" placeholder="Призовой фонд (напр. 500 Stars)">
+    <input type="text" id="adm-t-date" placeholder="Дата окончания раунда (напр. 25.12 20:00)">
+    <div id="adm-participants"></div>
+    <button id="btn-create-t" class="btn btn-primary" onclick="createTournament()">🚀 Запустить турнир</button>
+  </div>
+  <div class="card">
+    <h3>🏁 Управление активными турнирами</h3>
+    <div id="adm-tournaments-list"></div>
+  </div>
+  <button class="btn" onclick="showScreen('screen-menu')">← Назад в меню</button>
+</div>
+
+<script>
+const API_URL = "https://trycloudflare.com";
+const tg = window.Telegram.WebApp;
+tg.expand();
+const user = tg.initDataUnsafe?.user || { id: 6627751898, username: "admin", first_name: "Admin" };
+let appState = { isAdmin: false, appsOpen: true, userData: {} };
+let currentTournamentId = null, currentRound = 1, pairsList = [], currentPairIdx = 0;
+
+function showScreen(id) {
+  document.querySelectorAll('body > div:not(.header)').forEach(el => el.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+async function initApp() {
+  try {
+    const res = await fetch(`${API_URL}/api/init/${user.id}?username=${user.username || ''}&first_name=${encodeURIComponent(user.first_name || 'Игрок')}`);
+    const data = await res.json();
+    if (!data.subscribed) return showScreen('screen-sub');
+    appState.isAdmin = data.is_admin; appState.appsOpen = data.applications_open; appState.userData = data.user;
+    updateMenuUI(); showScreen('screen-menu');
+  } catch (e) {
+    document.getElementById('screen-loading').innerText = "Ошибка соединения с сервером!";
+  }
+}
+  function updateMenuUI() {
+  const badge = document.getElementById('app-status-badge');
+  const btnApply = document.getElementById('btn-go-apply');
+  if (appState.appsOpen) { badge.innerText = "Открыто"; badge.className = "badge badge-open"; btnApply.disabled = false; }
+  else { badge.innerText = "Закрыто"; badge.className = "badge badge-closed"; btnApply.disabled = true; }
+  if (appState.isAdmin) document.getElementById('btn-go-admin').classList.remove('hidden');
+}
+
+function openApply() {
+  if (!appState.appsOpen) return tg.showAlert("Прием заявок закрыт!");
+  showScreen('screen-apply');
+}
+
+async function submitApplication() {
+  const name = document.getElementById('inp-app-name').value.trim();
+  const tiktok = document.getElementById('inp-app-tiktok').value.trim();
+  if (!name || !tiktok) return tg.showAlert("Заполни имя и ссылку!");
+  if (!document.getElementById('chk-rules').checked) return tg.showAlert("Поставь галочку согласия!");
+  const res = await fetch(`${API_URL}/api/apply`, {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ user_id: user.id, username: user.username || '', name, tiktok_url: tiktok })
+  });
+  if (res.ok) {
+    tg.showAlert("✅ Заявка отправлена!");
+    document.getElementById('inp-app-name').value = ''; document.getElementById('inp-app-tiktok').value = '';
+    showScreen('screen-menu');
+  } else tg.showAlert("Ошибка при отправке.");
+}
+
+function openProfile() {
+  document.getElementById('inp-prof-name').value = appState.userData.display_name || '';
+  document.getElementById('stat-played').innerText = appState.userData.tournaments_played || 0;
+  document.getElementById('stat-guessed').innerText = appState.userData.guessed_winners || 0;
+  showScreen('screen-profile');
+}
+
+async function saveProfile() {
+  const name = document.getElementById('inp-prof-name').value.trim();
+  if (!name) return;
+  await fetch(`${API_URL}/api/profile/update`, {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ user_id: user.id, display_name: name })
+  });
+  appState.userData.display_name = name; tg.showAlert("✅ Имя сохранено!");
+}
+
+async function openTournaments() {
+  showScreen('screen-tournaments');
+  const list = document.getElementById('tournaments-list');
+  list.innerHTML = "<div class='loader'>Загрузка...</div>";
+  const res = await fetch(`${API_URL}/api/tournaments`);
+  const data = await res.json();
+  list.innerHTML = data.length ? "" : "<p style='color:var(--muted);text-align:center;'>Пока нет турниров.</p>";
+  data.forEach(t => {
+    const isFin = t.status === 'finished';
+    const rName = t.current_round === 1 ? '1/4 финала' : (t.current_round === 2 ? 'Полуфинал' : 'Финал');
+    list.innerHTML += `<div class="card"><div style="display:flex;justify-content:space-between;"><b>${t.title}</b><span class="badge ${isFin ? 'badge-closed' : 'badge-open'}">${isFin ? 'Завершен' : rName}</span></div><p style="margin:8px 0;font-size:13px;color:var(--muted);">💰 Приз: <b style="color:#fff;">${t.prize}</b><br>⏳ Окончание: ${t.end_date}</p><button class="btn btn-primary" style="margin:0;" onclick="startVoting(${t.id})">${isFin ? '👀 Посмотреть сетку' : '🗳 Голосовать'}</button></div>`;
+  });
+}
+
+async function startVoting(tId) {
+  currentTournamentId = tId;
+  const res = await fetch(`${API_URL}/api/tournament/${tId}/pairs/${user.id}`);
+  const data = await res.json();
+  currentRound = data.round; pairsList = data.pairs; currentPairIdx = 0;
+  renderBracket(data.bracket); showScreen('screen-duel'); renderCurrentPair();
+}
+function renderCurrentPair() {
+  document.getElementById('duel-round-title').innerText = currentRound === 1 ? '1/4 финала' : (currentRound === 2 ? '1/2 финала' : 'ФИНАЛ');
+  document.getElementById('duel-counter').innerText = `Пара ${currentPairIdx + 1} из ${pairsList.length}`;
+  const pair = pairsList[currentPairIdx];
+  document.getElementById('p1-name').innerText = pair.p1.name; document.getElementById('p2-name').innerText = pair.p2.name;
+  document.getElementById('vid-1').src = API_URL + pair.p1.video; document.getElementById('vid-2').src = API_URL + pair.p2.video;
+  const p1Pct = document.getElementById('p1-pct'), p2Pct = document.getElementById('p2-pct'), voteBtns = document.getElementById('vote-btns'), nextBtn = document.getElementById('btn-next-pair');
+  if (pair.voted !== null) {
+    p1Pct.innerText = pair.pct1 + "%"; p2Pct.innerText = pair.pct2 + "%";
+    p1Pct.classList.remove('hidden'); p2Pct.classList.remove('hidden'); voteBtns.classList.add('hidden'); nextBtn.classList.remove('hidden');
+  } else {
+    p1Pct.classList.add('hidden'); p2Pct.classList.add('hidden'); voteBtns.classList.remove('hidden'); nextBtn.classList.add('hidden');
+  }
+}
+
+async function castVote(slot) {
+  const pair = pairsList[currentPairIdx];
+  const res = await fetch(`${API_URL}/api/vote`, {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ user_id: user.id, tournament_id: currentTournamentId, round_num: currentRound, pair_index: pair.pair_index, chosen_slot: slot })
+  });
+  const data = await res.json();
+  pair.voted = slot; pair.pct1 = data.pct1; pair.pct2 = data.pct2; renderCurrentPair();
+}
+
+function nextPair() {
+  if (currentPairIdx + 1 < pairsList.length) { currentPairIdx++; renderCurrentPair(); }
+  else { tg.showAlert("🎉 Вы просмотрели все пары в этом раунде!"); openTournaments(); }
+}
+
+function renderBracket(br) {
+  const r1 = br.round_1 || [], r2 = br.round_2 || [null,null,null,null], r3 = br.round_3 || [null,null], win = br.winner;
+  const s = (obj, num) => `<div class="slot-row ${obj ? 'slot-win' : ''}">${num ? num + '. ' : ''}${obj ? obj.name : 'Ожидание...'}</div>`;
+  document.getElementById('bracket-container').innerHTML = `<div class="bracket"><div class="round-col"><div class="match-box">${s(r1[0],1)}${s(r1[1],2)}</div><div class="match-box">${s(r1[2],3)}${s(r1[3],4)}</div><div class="match-box">${s(r1[4],5)}${s(r1[5],6)}</div><div class="match-box">${s(r1[6],7)}${s(r1[7],8)}</div></div><div class="round-col"><div class="match-box">${s(r2[0])}${s(r2[1])}</div><div class="match-box">${s(r2[2])}${s(r2[3])}</div></div><div class="round-col"><div class="match-box">${s(r3[0])}${s(r3[1])}</div></div><div class="round-col"><div class="match-box" style="border-color:#eab308;text-align:center;">🏆 ЧЕМПИОН<br>${s(win)}</div></div></div>`;
+}
+
+async function openAdmin() {
+  showScreen('screen-admin');
+  document.getElementById('btn-toggle-apps').innerText = appState.appsOpen ? "🟢 Заявки ОТКРЫТЫ (Нажми чтобы закрыть)" : "🔴 Заявки ЗАКРЫТЫ (Нажми чтобы открыть)";
+  const pDiv = document.getElementById('adm-participants');
+  if (!pDiv.innerHTML) {
+    for (let i = 1; i <= 8; i++) pDiv.innerHTML += `<div style="background:#12141c;padding:10px;border-radius:10px;margin-bottom:8px;border:1px solid #262a38;"><b style="font-size:13px;color:var(--accent2);">Участник #${i}</b><input type="text" id="p-name-${i}" placeholder="Имя участника #${i}" style="margin-top:6px;"><input type="url" id="p-tt-${i}" placeholder="Ссылка на TikTok (или файл ниже)"><input type="file" id="p-file-${i}" accept="video/mp4"></div>`;
+  }
+  loadAdminTournaments();
+}
+
+async function toggleApps() {
+  appState.appsOpen = !appState.appsOpen;
+  await fetch(`${API_URL}/api/admin/toggle_apps`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ admin_id: user.id, is_open: appState.appsOpen }) });
+  updateMenuUI(); openAdmin();
+}
+
+async function createTournament() {
+  const title = document.getElementById('adm-t-title').value.trim(), prize = document.getElementById('adm-t-prize').value.trim(), end_date = document.getElementById('adm-t-date').value.trim();
+  if (!title || !prize || !end_date) return tg.showAlert("Заполни название, приз и дату!");
+  const fd = new FormData(); fd.append("admin_id", user.id); fd.append("title", title); fd.append("prize", prize); fd.append("end_date", end_date);
+  const parts = [];
+  for (let i = 1; i <= 8; i++) {
+    const name = document.getElementById(`p-name-${i}`).value.trim(), tt = document.getElementById(`p-tt-${i}`).value.trim(), fileInput = document.getElementById(`p-file-${i}`);
+    if (!name || (!tt && !fileInput.files.length)) return tg.showAlert(`Заполни Участника #${i}!`);
+    parts.push({ name, tiktok_url: tt });
+    if (!tt && fileInput.files.length) fd.append("files", fileInput.files[0]);
+  }
+  fd.append("participants_json", JSON.stringify(parts));
+  const btn = document.getElementById('btn-create-t'); btn.disabled = true; btn.innerText = "⏳ Скачиваем видео...";
+  try {
+    const res = await fetch(`${API_URL}/api/admin/create_tournament`, { method: 'POST', body: fd });
+    if (!res.ok) throw new Error(await res.text());
+    tg.showAlert("✅ Турнир запущен!"); loadAdminTournaments();
+  } catch (e) { tg.showAlert("Ошибка: " + e.message); }
+  finally { btn.disabled = false; btn.innerText = "🚀 Запустить турнир"; }
+}
+
+async function loadAdminTournaments() {
+  const res = await fetch(`${API_URL}/api/tournaments`); const data = await res.json();
+  const box = document.getElementById('adm-tournaments-list'); box.innerHTML = "";
+  data.filter(t => t.status === 'active').forEach(t => {
+    const btnText = t.current_round === 1 ? "Перевести в 1/2" : (t.current_round === 2 ? "Перевести в ФИНАЛ" : "🏆 Завершить турнир");
+    box.innerHTML += `<div style="background:#12141c;padding:10px;border-radius:10px;margin-bottom:8px;"><b>${t.title}</b> (Раунд ${t.current_round}/3)<button class="btn btn-success" style="margin-top:8px;margin-bottom:0;" onclick="advanceRound(${t.id})">${btnText}</button></div>`;
+  });
+}
+
+async function advanceRound(tId) {
+  await fetch(`${API_URL}/api/admin/advance_round/${tId}?admin_id=${user.id}`, { method: 'POST' });
+  tg.showAlert("✅ Раунд переключен!"); loadAdminTournaments();
+}
+initApp();
+</script>
+</body>
+</html>
+
